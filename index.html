@@ -102,9 +102,9 @@ button:hover {
   border: 1px solid #444;
   border-radius: 8px;
   background: rgba(0,0,0,0.7);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 #result span {
@@ -112,9 +112,14 @@ button:hover {
 }
 
 #result .mainTextSpan {
+  display: block;
   white-space: pre-wrap;
   word-break: break-word;
   max-width: 100%;
+}
+
+#result span:not(.mainTextSpan) {
+  margin-right: 6px;
 }
 
 .redTag {
