@@ -126,6 +126,7 @@ button:hover {
 <input type="checkbox" id="expertMode">
 エキスパートモード
 </label>
+<button type="button" onclick="clearAllTags()">強風オールバック</button>
 </h2>
 
 <textarea id="mainText" rows="3" placeholder="本文を入力"></textarea>
@@ -269,6 +270,11 @@ function renderTags(){
   });
 
   saveState();
+}
+
+function clearAllTags(){
+  checkedTags.clear();
+  renderTags();
 }
 
 document.getElementById("expertMode")
