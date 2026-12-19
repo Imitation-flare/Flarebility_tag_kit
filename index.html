@@ -86,6 +86,16 @@ button:hover {
   background: #f0f0f0;
 }
 
+.actionArea {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.actionArea button {
+  margin-right: 0;
+}
+
 #result {
   margin-top: 10px;
   padding: 10px;
@@ -126,7 +136,7 @@ button:hover {
 <input type="checkbox" id="expertMode">
 エキスパートモード
 </label>
-<button type="button" onclick="clearAllTags()" style="margin-left:20px;">強風オールバックする</button>
+<button type="button" onclick="clearAllTags()" style="margin-left:20px;">強風オールバック</button>
 </h2>
 
 <textarea id="mainText" rows="3" placeholder="本文を入力"></textarea>
@@ -135,8 +145,11 @@ button:hover {
 <div id="tagArea"></div>
 
 <br>
-<button onclick="generate()">生成</button>
-<button onclick="copyResult()">コピー</button>
+<div class="actionArea">
+  <button onclick="generate()">生成</button>
+  <button onclick="copyResult()">コピー</button>
+  <span id="copyStatus">( *ーωー)</span>
+</div>
 
 <h3>結果</h3>
 <div id="result"></div>
@@ -272,15 +285,43 @@ function renderTags(){
   saveState();
 }
 
+/* ===== ステータス表示 ===== */
+let copyStatusTimer = null;
+
+function getIdleCopyStatus(){
+  return document.getElementById("expertMode").checked
+    ? "( *✧ω✧)"
+    : "( *ーωー)";
+}
+
+function showCopyStatus(message){
+  const status = document.getElementById("copyStatus");
+  status.textContent = message;
+
+  if(copyStatusTimer !== null){
+    clearTimeout(copyStatusTimer);
+  }
+
+  copyStatusTimer = setTimeout(()=>{
+    status.textContent = getIdleCopyStatus();
+    copyStatusTimer = null;
+  }, 5000);
+}
+
 function clearAllTags(){
   checkedTags.clear();
   renderTags();
+  showCopyStatus("( ；＞﹏＜)彡 <終わったわ");
 }
 
 document.getElementById("expertMode")
 .addEventListener("change",()=>{
   renderTags();
   saveState();
+
+  if(copyStatusTimer === null){
+    document.getElementById("copyStatus").textContent = getIdleCopyStatus();
+  }
 });
 
 document.getElementById("mainText")
@@ -289,6 +330,7 @@ document.getElementById("mainText")
 /* 初期化 */
 loadState();
 renderTags();
+document.getElementById("copyStatus").textContent = getIdleCopyStatus();
 
 /* ===== 生成 ===== */
 function generate(){
@@ -332,24 +374,26 @@ function generate(){
   });
 }
 
-function copyResult(){
-  const spans=document.querySelectorAll("#result span");
-  let text="";
+async function copyResult(){
+  const spans = document.querySelectorAll("#result span");
+  let text = "";
 
-  spans.forEach((s, index)=>{
-    if(index === 0){
-      // 本文はそのまま（改行含む）
-      text += s.textContent;
-    }else{
-      // タグは本文の後ろに連結（改行は入れない）
-      text += s.textContent;
-    }
+  spans.forEach((s)=>{
+    text += s.textContent;
   });
 
-  if(!text) return alert("結果がありません");
+  if(!text){
+    showCopyStatus("( *＞＜) <何か入力してね");
+    return;
+  }
 
-  navigator.clipboard.writeText(text);
-  alert("コピーしました");
+  try{
+    await navigator.clipboard.writeText(text);
+    showCopyStatus("( *ơᗊơ) <コピーしたよ");
+  }catch(error){
+    showCopyStatus("( *；ᗊ；) <コピーできなかった");
+    console.error(error);
+  }
 }
 
 </script>
