@@ -402,7 +402,11 @@ async function copyResult(){
     await navigator.clipboard.writeText(text);
 
     if(document.querySelector("#result .mainTextSpan")){
-      showCopyStatus("( *ơᗊơ) <コピーしたよ");
+      if(checkedTags.size === 0){
+        showCopyStatus("( *ーᨈー) <タグ１個もついてないけど...まぁ....");
+      }else{
+        showCopyStatus("( *ơᗊơ) <コピーしたよ");
+      }
     }else{
       showCopyStatus("( *ơ ơ)？ <タグしかないけどいいの...？");
     }
