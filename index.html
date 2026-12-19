@@ -389,19 +389,23 @@ async function copyResult(){
     text += s.textContent;
   });
 
-  if(!inputText){
-    showCopyStatus("( *＞＜) <能力を入力してね");
-    return;
-  }
-
   if(!text){
-    showCopyStatus("( *＞＜) <生成ボタンを押してね");
+    if(!inputText && checkedTags.size === 0){
+      showCopyStatus("( *＞＜) <能力を入力するかタグを選んでね");
+    }else{
+      showCopyStatus("( *＞＜) <生成ボタンを押してね");
+    }
     return;
   }
 
   try{
     await navigator.clipboard.writeText(text);
-    showCopyStatus("( *ơᗊơ) <コピーしたよ");
+
+    if(document.querySelector("#result .mainTextSpan")){
+      showCopyStatus("( *ơᗊơ) <コピーしたよ");
+    }else{
+      showCopyStatus("( *• ༝ •)？ <タグしかないけどいいの...？");
+    }
   }catch(error){
     showCopyStatus("( *；ᗊ；) <コピーできなかった");
     console.error(error);
