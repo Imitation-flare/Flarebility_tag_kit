@@ -190,7 +190,7 @@ button:disabled {
 <div class="actionArea">
   <button onclick="generate()">生成</button>
   <button onclick="copyResult()">コピー</button>
-  <span id="copyStatus">( *ーωー)</span>
+  <span id="assistantStatus">( *ーωー)</span>
 </div>
 
 <h3>生成結果</h3>
@@ -328,25 +328,25 @@ function renderTags(){
 }
 
 /* ===== ステータス表示 ===== */
-let copyStatusTimer = null;
+let assistantStatusTimer = null;
 
-function getIdleCopyStatus(){
+function getIdleAssistantStatus(){
   return document.getElementById("expertMode").checked
     ? "( *✧ω✧)"
     : "( *ーωー)";
 }
 
-function showCopyStatus(message){
-  const status = document.getElementById("copyStatus");
+function showAssistantStatus(message){
+  const status = document.getElementById("assistantStatus");
   status.textContent = message;
 
-  if(copyStatusTimer !== null){
-    clearTimeout(copyStatusTimer);
+  if(assistantStatusTimer !== null){
+    clearTimeout(assistantStatusTimer);
   }
 
-  copyStatusTimer = setTimeout(()=>{
-    status.textContent = getIdleCopyStatus();
-    copyStatusTimer = null;
+  assistantStatusTimer = setTimeout(()=>{
+    status.textContent = getIdleAssistantStatus();
+    assistantStatusTimer = null;
   }, 5000);
 }
 
@@ -354,7 +354,7 @@ function clearAllTags(){
   checkedTags.clear();
   renderTags();
   document.getElementById("result").innerHTML = "";
-  showCopyStatus("( ；＞﹏＜)彡 <終わったわ");
+  showAssistantStatus("( ；＞﹏＜)彡 <終わったわ");
 }
 
 document.getElementById("expertMode")
@@ -362,8 +362,8 @@ document.getElementById("expertMode")
   renderTags();
   saveState();
 
-  if(copyStatusTimer === null){
-    document.getElementById("copyStatus").textContent = getIdleCopyStatus();
+  if(assistantStatusTimer === null){
+    document.getElementById("assistantStatus").textContent = getIdleAssistantStatus();
   }
 });
 
@@ -373,7 +373,7 @@ document.getElementById("mainText")
 /* 初期化 */
 loadState();
 renderTags();
-document.getElementById("copyStatus").textContent = getIdleCopyStatus();
+document.getElementById("assistantStatus").textContent = getIdleAssistantStatus();
 
 /* ===== 刻々帝：タグ解析 ===== */
 function Dalet(){
@@ -389,7 +389,7 @@ function Dalet(){
   }
 
   if(lastLineIndex < 0){
-    showCopyStatus("( *＞＜) <刻々帝不発");
+    showAssistantStatus("( *＞＜) <刻々帝不発");
     return;
   }
 
@@ -399,7 +399,7 @@ function Dalet(){
   const foundTags = allTags.filter(tag => lastLine.includes(tag));
 
   if(foundTags.length === 0){
-    showCopyStatus("( *＞＜) <刻々帝不発");
+    showAssistantStatus("( *＞＜) <刻々帝不発");
     return;
   }
 
@@ -425,7 +425,7 @@ function Dalet(){
   textarea.value = lines.join("\n").replace(/\n+$/, "");
 
   renderTags();
-  showCopyStatus("( ୨୧0◡◷) <刻々帝！ Ⅳダレット！");
+  showAssistantStatus("( ୨୧0◡◷) <刻々帝！ Ⅳダレット！");
 }
 
 // 刻々帝ボタンに処理を登録
@@ -514,9 +514,9 @@ async function copyResult(){
 
   if(!text){
     if(!inputText && checkedTags.size === 0){
-      showCopyStatus("( *＞＜) <能力を入力するかタグを選んでね");
+      showAssistantStatus("( *＞＜) <能力を入力するかタグを選んでね");
     }else{
-      showCopyStatus("( *＞＜) <生成ボタンを押してね");
+      showAssistantStatus("( *＞＜) <生成ボタンを押してね");
     }
     return;
   }
@@ -526,15 +526,15 @@ async function copyResult(){
 
     if(document.querySelector("#result .mainTextSpan")){
       if(checkedTags.size === 0){
-        showCopyStatus("( *ーᨈー) <タグ１個もついてないけど...まぁ....");
+        showAssistantStatus("( *ーᨈー) <タグ１個もついてないけど...まぁ....");
       }else{
-        showCopyStatus("( *ơᗊơ) <コピーしたよ");
+        showAssistantStatus("( *ơᗊơ) <コピーしたよ");
       }
     }else{
-      showCopyStatus("( *ơ ơ)？ <タグしかないけどいいの...？");
+      showAssistantStatus("( *ơ ơ)？ <タグしかないけどいいの...？");
     }
   }catch(error){
-    showCopyStatus("( *；ᗊ；) <コピーできなかった");
+    showAssistantStatus("( *；ᗊ；) <コピーできなかった");
     console.error(error);
   }
 }
