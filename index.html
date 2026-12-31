@@ -142,6 +142,7 @@ button:hover {
 エキスパートモード
 </label>
 <button type="button" onclick="clearAllTags()" style="margin-left:20px;">強風オールバック</button>
+<button type="button" id="Zaphkiel" style="margin-left:20px;">刻々帝</button>
 </h2>
 
 <textarea id="mainText" rows="3" placeholder="能力を入力"></textarea>
@@ -337,6 +338,44 @@ document.getElementById("mainText")
 loadState();
 renderTags();
 document.getElementById("copyStatus").textContent = getIdleCopyStatus();
+
+/* ===== 刻々帝：タグ解析 ===== */
+function parseTags(){
+  const textarea = document.getElementById("mainText");
+  const input = textarea.value;
+
+  const allTags = [...new Set(TAG_ROWS.flatMap(row => row.tags))];
+  const foundTags = allTags.filter(tag => input.includes(tag));
+
+  if(foundTags.length === 0){
+    showCopyStatus("( *＞＜) <刻々帝不発");
+    return;
+  }
+
+  // 既存のチェックをリセットして検出したタグを登録
+  checkedTags.clear();
+  foundTags.forEach(tag => checkedTags.add(tag));
+
+  // 赤タグがあればエキスパートモードを自動ON
+  if(foundTags.some(tag => RED_TAGS.has(tag))){
+    document.getElementById("expertMode").checked = true;
+  }
+
+  // 本文からタグを削除
+  let cleanedText = input;
+  foundTags.forEach(tag => {
+    cleanedText = cleanedText.split(tag).join("");
+  });
+
+  textarea.value = cleanedText.trim();
+
+  renderTags();
+  showCopyStatus("( ୨୧0◡◷) <刻々帝！ Ⅳダレット！");
+}
+
+// 刻々帝ボタンに処理を登録
+document.getElementById("Zaphkiel")
+  .addEventListener("click", parseTags);
 
 /* ===== 生成 ===== */
 function generate(){
