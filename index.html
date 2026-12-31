@@ -62,7 +62,10 @@ fieldset label {
 }
 
 textarea {
-  width: 800px;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 60px;
   border-radius: 8px;
   padding: 6px;
   border: 1px solid #555;
@@ -82,8 +85,13 @@ button {
   margin-right: 10px;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: #f0f0f0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .actionArea {
@@ -130,6 +138,16 @@ button:hover {
 .hiddenTag {
   display: none;
 }
+.Michael {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.15em;
+}
 </style>
 </head>
 
@@ -141,8 +159,14 @@ button:hover {
 <input type="checkbox" id="expertMode">
 エキスパートモード
 </label>
-<button type="button" onclick="clearAllTags()" style="margin-left:20px;">強風オールバック</button>
-<button type="button" id="Zaphkiel" style="margin-left:10px;">刻々帝</button>
+<button type="button" id="Kyo-fu-" onclick="clearAllTags()" style="margin-left:20px;" disabled>強風オールバック</button>
+<button type="button" id="Zaphkiel" style="margin-left:10px;" disabled>刻々帝</button>
+<button type="button" id="Michael" style="margin-left:10px;" title='押せば"開"'>
+  <svg id="Segva" class="Michael" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="10" rx="3" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </svg>
+</button>
 </h2>
 
 <textarea id="mainText" rows="3" placeholder="能力を入力"></textarea>
@@ -340,12 +364,27 @@ renderTags();
 document.getElementById("copyStatus").textContent = getIdleCopyStatus();
 
 /* ===== 刻々帝：タグ解析 ===== */
-function parseTags(){
+function Dalet(){
   const textarea = document.getElementById("mainText");
   const input = textarea.value;
 
+  const lines = input.split(/\r\n|\r|\n/);
+
+  // 最後の空行を飛ばして、最後の内容がある行を取得
+  let lastLineIndex = lines.length - 1;
+  while(lastLineIndex >= 0 && lines[lastLineIndex].trim() === ""){
+    lastLineIndex--;
+  }
+
+  if(lastLineIndex < 0){
+    showCopyStatus("( *＞＜) <刻々帝不発");
+    return;
+  }
+
+  // 最終行だけから登録済みタグを検索
   const allTags = [...new Set(TAG_ROWS.flatMap(row => row.tags))];
-  const foundTags = allTags.filter(tag => input.includes(tag));
+  const lastLine = lines[lastLineIndex];
+  const foundTags = allTags.filter(tag => lastLine.includes(tag));
 
   if(foundTags.length === 0){
     showCopyStatus("( *＞＜) <刻々帝不発");
@@ -361,13 +400,17 @@ function parseTags(){
     document.getElementById("expertMode").checked = true;
   }
 
-  // 本文からタグを削除
-  let cleanedText = input;
+  // 最終行から検出したタグだけを削除
   foundTags.forEach(tag => {
-    cleanedText = cleanedText.split(tag).join("");
+    lines[lastLineIndex] = lines[lastLineIndex].split(tag).join("");
   });
 
-  textarea.value = cleanedText.trim();
+  // タグを削除した結果、最終行が空なら行ごと削除
+  if(lines[lastLineIndex].trim() === ""){
+    lines.splice(lastLineIndex, 1);
+  }
+
+  textarea.value = lines.join("\n").replace(/\n+$/, "");
 
   renderTags();
   showCopyStatus("( ୨୧0◡◷) <刻々帝！ Ⅳダレット！");
@@ -375,7 +418,36 @@ function parseTags(){
 
 // 刻々帝ボタンに処理を登録
 document.getElementById("Zaphkiel")
-  .addEventListener("click", parseTags);
+  .addEventListener("click", Dalet);
+
+/* ===== 封解主によるロック ===== */
+const michaelButton = document.getElementById("Michael");
+
+const dangerousButtons = [
+  document.getElementById("Kyo-fu-"),
+  document.getElementById("Zaphkiel")
+];
+
+michaelButton.addEventListener("click", () => {
+  const svg = michaelButton.querySelector("svg");
+  const unlock = svg.id === "Segva";
+
+  dangerousButtons.forEach(button => {
+    button.disabled = !unlock;
+  });
+
+  svg.id = unlock ? "Lataib" : "Segva";
+
+  svg.innerHTML = unlock
+    ? `<rect x="5" y="11" width="14" height="10" rx="3" />
+       <path d="M8 11V7a4 4 0 0 1 7.5-1.9" />`
+    : `<rect x="5" y="11" width="14" height="10" rx="3" />
+       <path d="M8 11V7a4 4 0 0 1 8 0v4" />`;
+
+  michaelButton.title = unlock
+    ? "押せば\"閉\""
+    : "押せば\"開\"";
+});
 
 /* ===== 生成 ===== */
 function generate(){
