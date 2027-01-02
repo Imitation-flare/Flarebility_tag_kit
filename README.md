@@ -8,7 +8,7 @@
 まじでこれ作ってよかったなって思ってるよ！</br>
 ちなみに、READMEに使い方書いても見る人少ないと思ったから体験しながらわかる使い方ページを作ったよ！つかいかたボタンを押してね！</br>
 タグツールリンク:https://imitation-flare.github.io/Flarebility_tag_kit</br>
-つかいかたリンク:https://imitation-flare.github.io/Flarebility_tag_kit/blackhole.html</br>
+つかいかたリンク:https://imitation-flare.github.io/Flarebility_tag_kit/blackhole</br>
 </br>
 たぐつーるのはいけいのそーす:https://commons.nicovideo.jp/works/nc175412 </br>
 </br>
