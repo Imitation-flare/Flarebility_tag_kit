@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふれあびタグツール - つかいかた</title>
+
+<meta property="og:title" content="ふれあびタグツール - つかいかた">
+<meta property="og:description" content="ふれあびタグツールのチュートリアル">
+<meta property="og:image" content="https://imitation-flare.github.io/Flarebility_tag_kit/画像ども/埋め込み.png">
+<meta property="og:url" content="https://imitation-flare.github.io/Flarebility_tag_kit/blackhole.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#6A3DBF">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ふれあびタグツール - つかいかた">
+<meta name="twitter:description" content="ふれあびタグツールのチュートリアル">
+<meta name="twitter:image" content="https://imitation-flare.github.io/Flarebility_tag_kit/画像ども/埋め込み.png">
+
+<link rel="icon" type="image/png" href="画像ども/ふぁびこん2.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+html {
+  scrollbar-color: #666 rgba(0,0,0,0.7);
+  scrollbar-width: thin;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 15px;
+  background-color: #000000;
+  margin: 20px;
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("画像ども/はいけい2.png") center center / cover no-repeat;
+  opacity: 0.75;
+  z-index: -1;
+}
+
+fieldset {
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.6);
+}
+
+legend {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+fieldset label {
+  display: inline-block;
+  margin-right: 12px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 60px;
+  border-radius: 8px;
+  padding: 6px;
+  border: 1px solid #555;
+  background: rgba(0,0,0,0.7);
+  color: #ffffff;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  scrollbar-color: #666 rgba(0,0,0,0.7);
+  scrollbar-width: thin;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #999;
+}
+
+button {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-radius: 20px;
+  border: 1px solid #666;
+  background: #ffffff;
+  color: #000000;
+  margin-right: 10px;
+}
+
+button:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.actionArea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.actionArea button {
+  margin-right: 0;
+}
+
+.result {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.7);
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.result span {
+  white-space: nowrap;
+}
+
+.result .mainTextSpan {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.result span:not(.mainTextSpan) {
+  margin-right: 6px;
+}
+
+.redTag {
+  color: #ff4444;
+  font-weight: 700;
+}
+
+.hiddenTag {
+  display: none;
+}
+
+.statusText {
+  min-height: 1.5em;
+}
+
+.backButton {
+  margin-bottom: 12px;
+}
+
+.Michael {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.15em;
+}
+
+.tutorialText a {
+  color: #c9a7ff;
+}
+
+.tutorialText a:visited {
+  color: #d6baff;
+}
+
+.tutorialText a:hover {
+  color: #ffffff;
+}
+</style>
+</head>
+
+<body>
+
+<h2>
+  ふれあびタグツール - つかいかた
+  <button type="button" onclick="location.href='index.html'" style="margin-left:20px; vertical-align:middle;">
+    タグツールに戻る
+  </button>
+</h2>
+
+<fieldset>
+  <legend>チュートリアル1：能力を作ろう</legend>
+
+  <p class="tutorialText">
+    まずは下の入力欄を使って、能力の本文とタグを組み合わせてみましょう。<br>
+    タグの説明は<a href="https://sites.google.com/view/flare-ability/info/tags" target="_blank" rel="noopener noreferrer">こちら</a>。<br>
+    生成ボタンを押した後必ずコピーを押してください。<br>
+    生成結果に出てくる文章はあくまで「このようになります」という食品サンプルみたいなのが出るだけなのでそこからはコピーできません。<br>
+    コピーボタンの隣にいる顔文字はAdaptive Responsive Intelligent Modular Assistant、略してARIMAで、コピーできたかなどを知らせてくれます。
+  </p>
+
+  <textarea id="practiceText" rows="3" placeholder="能力を入力">NA　　　　　実は、砂糖水は体に悪い
+能力:砂糖水は飲み過ぎると虫歯になる</textarea>
+
+  <div id="tagArea"></div>
+
+  <div class="actionArea">
+    <button type="button" id="generateButton">生成</button>
+    <button type="button" id="copyButton">コピー</button>
+    <span id="assistantStatus" class="statusText">( *ーωー)</span>
+  </div>
+
+  <h3>生成結果</h3>
+  <div id="result" class="result"></div>
+</fieldset>
+
+<fieldset>
+  <legend>チュートリアル2：エキスパートタグを使おう</legend>
+
+  <p class="tutorialText">
+    次はエキスパートモードを使って、通常のタグに加えて赤色のエキスパートタグも選んでみましょう。<br>
+    赤タグにチェックを入れたままエキスパートモードをオフにしても赤タグも一緒に生成されるので気を付けてください。
+  </p>
+
+<label>
+  <input type="checkbox" id="expertMode">
+  エキスパートモード
+</label>
+
+  <textarea id="practiceText2" rows="3" placeholder="能力を入力">NA　　　　　マツケンサンバⅡはサンバじゃない
+能力:どちらかというとマンボ</textarea>
+
+  <div id="tagArea2"></div>
+
+  <div class="actionArea">
+    <button type="button" id="generateButton2">生成</button>
+    <button type="button" id="copyButton2">コピー</button>
+    <span id="assistantStatus2" class="statusText">( *ーωー)</span>
+  </div>
+
+  <h3>生成結果</h3>
+  <div id="result2" class="result"></div>
+</fieldset>
+
+<fieldset>
+  <legend>チュートリアル3：強風オールバックを使おう</legend>
+
+  <p class="tutorialText">
+    強風オールバックボタンは生成結果とチェックしたタグを全て白紙に戻します。入力欄はそのままです。
+  </p>
+
+  <button type="button" id="clearButton3" style="margin-bottom:15px;">強風オールバック</button>
+
+  <textarea id="practiceText3" rows="3" placeholder="能力を入力">NA　　　　　将棋大明神
+能力:私は将棋のルールを知りました</textarea>
+
+  <div id="tagArea3"></div>
+
+  <div class="actionArea">
+    <button type="button" id="generateButton3">生成</button>
+    <button type="button" id="copyButton3">コピー</button>
+    <span id="assistantStatus3" class="statusText">( *ーωー)</span>
+  </div>
+
+  <h3>生成結果</h3>
+  <div id="result3" class="result"></div>
+</fieldset>
+
+<fieldset>
+  <legend>チュートリアル4：刻々帝を使おう</legend>
+
+  <p class="tutorialText">
+    刻々帝ボタンはいわゆる編集モードです。タグ付きの文章を入力欄に入れたままボタンを押すと、最終行を読み取り、該当タグを消して対応するチェックボックスにチェックを付けます。
+  </p>
+
+  <button type="button" id="daletButton4" style="margin-bottom:15px;">刻々帝</button>
+
+  <textarea id="practiceText4" rows="3" placeholder="能力を入力">NA　　　　　時計の女
+能力:チクタクと音が鳴る
+【自動発動】【通達系】</textarea>
+
+  <div id="tagArea4"></div>
+
+  <div class="actionArea">
+    <button type="button" id="generateButton4">生成</button>
+    <button type="button" id="copyButton4">コピー</button>
+    <span id="assistantStatus4" class="statusText">( *ーωー)</span>
+  </div>
+
+  <h3>生成結果</h3>
+  <div id="result4" class="result"></div>
+</fieldset>
+
+<fieldset>
+  <legend>チュートリアル5：封解主を使おう</legend>
+
+  <p class="tutorialText">
+    チュートリアル3,4で説明したボタン、ミスって押したら大変だるいのでチャイルドロックがあるのです。<br>
+    このボタンは開閉できるタイプですし、開いても１０秒後には自動で閉じる安全設計です。
+  </p>
+
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+    <button type="button" id="clearButton5" disabled>強風オールバック</button>
+    <button type="button" id="daletButton5" disabled>刻々帝</button>
+    <button type="button" id="michaelButton5" title='押せば"開"'>
+      封解主
+      <svg class="Michael" id="Segva5" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="3" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </svg>
+    </button>
+  </div>
+
+  <textarea id="practiceText5" rows="3" placeholder="能力を入力">NA　　　　　鍵の女
+能力:記憶を開く</textarea>
+
+  <div id="tagArea5"></div>
+
+  <div class="actionArea">
+    <button type="button" id="generateButton5">生成</button>
+    <button type="button" id="copyButton5">コピー</button>
+    <span id="assistantStatus5" class="statusText">( *ーωー)</span>
+  </div>
+
+  <h3>生成結果</h3>
+  <div id="result5" class="result"></div>
+</fieldset>
+
+<!-- ここから先のチュートリアルを追加する場合は、内容が決まったら追加する。 -->
+
+<script>
+
+/* ===== エキスパート赤タグ ===== */
+const RED_TAGS = new Set([
+"【仮殺害系】","【身代わり系】","【自己蘇生系】","【殺害軌道変更系】",
+"【干渉系】","【道連れ系】","【複数回殺害系】","【確率系】","【反転系】",
+"【アビ能力発動確認系】","【確率操作系】","【アビ能力感知系】","【補助系】",
+"【強制使用可能系】","【失踪系】","【口封系】","【隠しイベント発生系】",
+"【感受性発動】","【2回きり】","【3回きり】","【状態異常回復系】",
+"【感受性弱体化】","【感受性発動不可】"
+]);
+
+/* ===== タグ構成 ===== */
+const TAG_ROWS = [
+ { title:"タグをつけてみよう", tags:[
+ "【自動発動】","【必須発動】","【1回きり】","【殺害系】","【サーチ系】",
+ ]},
+];
+
+const TAG_ROWS2 = [
+ { title:"タグをつけてみよう", tags:[
+ "【自動発動】","【必須発動】","【1回きり】",
+ "【2回きり】","【殺害系】","【口封系】","【サーチ系】"
+ ]}
+];
+  
+
+const TAG_ROWS3 = [
+  { title:"タグいじれるけどボタンを押してみよう", tags:[
+    "【自動発動】",
+    "【1回きり】",
+    "【通達系】",
+    "【アビ能力追加付与系】",
+    "【時間関与系】"
+  ]}
+];
+
+const TAG_ROWS4 = [
+  { title:"タグいじれるけどボタンを押してみよう", tags:[
+    "【自動発動】",
+    "【回数制限あり】",
+    "【通達系】",
+    "【時間関与系】",
+    "【なりきり系】"
+  ]}
+];
+
+const TAG_ROWS5 = [
+  { title:"タグをつけてみよう", tags:[
+    "【任意発動】",
+    "【妨害系】",
+    "【無効化系】",
+    "【Perk ticket】",
+    "【イベント発生系】"
+  ]}
+];
+
+/* ===== タグ生成順 ===== */
+const TAG_ORDER = [
+ "【自動発動】", "【必須発動】", "【任意発動】", "【トリガー発動】", "【陣営別発動】", "【感受性発動】",
+ "【生存時発動】", "【死亡時発動】", "【蘇生時発動】", "【感受性発動不可】", "【永久発動】", "【投票依存系】",
+ "【昼時間発動可能】", "【夜時間発動可能】", "【1回きり】", "【2回きり】", "【3回きり】", "【回数制限あり】", "【強制使用可能系】",
+ "【殺害系】", "【仮殺害系】", "【複数回殺害系】", "【抹消系】", "【道連れ系】", "【自滅系】", "【失踪系】", "【蘇生系】",
+ "【自己蘇生系】", "【補助系】", "【ジャッジメント系】", "【感受性弱体化】", "【護衛系】", "【貫通系】", "【妨害系】",
+ "【口封系】", "【干渉系】", "【確率系】", "【確率操作系】", "【身代わり系】", "【回避系】", "【死亡耐性系】",
+ "【無効化系】", "【カウンター系】", "【殺害軌道変更系】", "【反転系】", "【蘇生不可】", "【サーチ系】", "【アビ能力把握系】",
+ "【役職把握系】", "【陣営把握系】", "【アビ能力発動確認系】", "【アビ能力感知系】", "【ログ表示系】", "【通達系】",
+ "【状態異常付与系】", "【状態異常回復系】", "【ルール追加系】", "【ルール除外系】", "【ルール無視系】", "【アビ能力追加付与系】",
+ "【アビ能力変化系】", "【隠しアビ能力追加付与系】", "【隠しアビ能力変化系】", "【NEOシークレットアビ能力追加付与系】",
+ "【NEOシークレットアビ能力変化系】", "【alphaアビ能力追加付与系】", "【alphaアビ能力変化系】", "【サブアビ能力付与系】",
+ "【Perk ticket】", "【EXTRΛBILITY GATE】", "【奪取系】", "【剥奪系】", "【サブアビ能力】", "【EXTRΛBILITY】",
+ "【イベント発生系】", "【隠しイベント発生系】", "【時間関与系】", "【CT系】", "【なりきり系】", "【ネタ系】", "【実験体】",
+ "【恋愛系】", "【加護系】", "【スパイ系】","【特殊シナジー】", "【模倣者】", "【X00】", "【優先度最上位】", "【優先度上位】", "【優先度高】", "【逆ドッキリ】", "【🗿】"
+];
+
+/* ===== チュートリアル共通処理 ===== */
+function createTutorial({
+  textAreaId,
+  tagAreaId,
+  resultId,
+  statusId,
+  generateButtonId,
+  copyButtonId,
+  rows,
+  expertModeId = null,
+  initialTags = [],
+  showInitialResult = false,
+  resetOnTagChange = false,
+  resetOnGenerate = false,
+  clearButtonId = null,
+  daletButtonId = null,
+  resetOnAbilityButtons = true
+}){
+  const textArea = document.getElementById(textAreaId);
+  const tagArea = document.getElementById(tagAreaId);
+  const result = document.getElementById(resultId);
+  const status = document.getElementById(statusId);
+  const generateButton = document.getElementById(generateButtonId);
+  const copyButton = document.getElementById(copyButtonId);
+  const expertMode = expertModeId
+    ? document.getElementById(expertModeId)
+    : null;
+
+  const initialCheckedTags = new Set(initialTags);
+  const checkedTags = new Set(initialCheckedTags);
+
+  const initialText = textArea.value;
+  const initialExpertMode = expertMode
+    ? expertMode.checked
+    : false;
+
+  let resetTimer = null;
+  let statusTimer = null;
+  let resetDeadline = null;
+
+  /* ===== ARIMAの通常表示 ===== */
+  function getIdleAssistantStatus(){
+    return expertMode && expertMode.checked
+      ? "( *✧ω✧)"
+      : "( *ーωー)";
+  }
+
+  /* ===== ARIMAのメッセージ表示 ===== */
+  function showAssistantStatus(message, duration = 5000){
+    if(statusTimer !== null){
+      clearTimeout(statusTimer);
+    }
+
+    status.textContent = message;
+
+    statusTimer = setTimeout(()=>{
+      status.textContent = getIdleAssistantStatus();
+      statusTimer = null;
+    }, duration);
+  }
+
+  /* ===== タグ表示 ===== */
+  function renderTags(){
+    tagArea.innerHTML = "";
+
+    const expert = expertMode
+      ? expertMode.checked
+      : false;
+
+    rows.forEach(category=>{
+      const fieldset = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+
+      legend.textContent = category.title;
+      fieldset.appendChild(legend);
+
+      category.tags.forEach(tag=>{
+        const label = document.createElement("label");
+
+        if(RED_TAGS.has(tag)){
+          label.classList.add("redTag");
+
+          if(!expert){
+            label.classList.add("hiddenTag");
+          }
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "tagCheck";
+        checkbox.value = tag;
+        checkbox.checked = checkedTags.has(tag);
+
+        checkbox.addEventListener("change",()=>{
+          if(checkbox.checked){
+            checkedTags.add(tag);
+          }else{
+            checkedTags.delete(tag);
+          }
+
+          if(resetOnTagChange){
+            startResetTimer();
+          }
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" " + tag));
+        fieldset.appendChild(label);
+      });
+
+      tagArea.appendChild(fieldset);
+    });
+  }
+
+  /* ===== 生成結果表示 ===== */
+  function renderResult(){
+    result.innerHTML = "";
+
+    const text = textArea.value.trim();
+
+    if(text){
+      const span = document.createElement("span");
+      span.textContent = text + "\n";
+      span.classList.add("mainTextSpan");
+      result.appendChild(span);
+    }
+
+    TAG_ORDER.forEach(tag=>{
+      if(checkedTags.has(tag)){
+        const span = document.createElement("span");
+        span.textContent = tag;
+        result.appendChild(span);
+      }
+    });
+  }
+
+/* ===== 10秒後に初期状態へ戻す ===== */
+function startResetTimer(){
+  if(resetTimer !== null) return;
+
+  if(statusTimer !== null){
+    clearTimeout(statusTimer);
+    statusTimer = null;
+  }
+
+  resetDeadline = Date.now() + 10000;
+
+  status.textContent = "( *ーωー) <10秒後に元に戻すよ～";
+
+  resetTimer = setTimeout(()=>{
+    textArea.value = initialText;
+
+    if(expertMode){
+      expertMode.checked = initialExpertMode;
+    }
+
+    checkedTags.clear();
+    initialCheckedTags.forEach(tag=>{
+      checkedTags.add(tag);
+    });
+
+    renderTags();
+
+    if(showInitialResult){
+      renderResult();
+    }else{
+      result.innerHTML = "";
+    }
+
+    resetTimer = null;
+    resetDeadline = null;
+
+    showAssistantStatus("( *ーωー) <元に戻したよ");
+  }, 10000);
+}
+  /* ===== 本文編集 ===== */
+  textArea.addEventListener("input", startResetTimer);
+
+  /* ===== エキスパートモード ===== */
+  if(expertMode){
+    expertMode.addEventListener("change",()=>{
+      renderTags();
+      status.textContent = getIdleAssistantStatus();
+    });
+  }
+
+/* ===== 強風オールバック ===== */
+if(clearButtonId){
+  const clearButton = document.getElementById(clearButtonId);
+
+  clearButton.addEventListener("click",()=>{
+    checkedTags.clear();
+    renderTags();
+    result.innerHTML = "";
+
+    if(resetOnAbilityButtons){
+      startResetTimer();
+    }
+
+    if(statusTimer !== null){
+      clearTimeout(statusTimer);
+    }
+
+    status.textContent = "( ；＞﹏＜)彡 <終わったわ";
+
+    statusTimer = setTimeout(()=>{
+      statusTimer = null;
+
+      if(resetTimer !== null && resetDeadline !== null){
+        const secondsLeft = Math.max(
+          1,
+          Math.ceil((resetDeadline - Date.now()) / 1000)
+        );
+
+        status.textContent =
+          `( *ーωー) <あと${secondsLeft}秒で元に戻すよ～`;
+      }else{
+        status.textContent = getIdleAssistantStatus();
+      }
+    }, 2000);
+  });
+}
+
+  /* ===== 刻々帝 ===== */
+  if(daletButtonId){
+    const daletButton = document.getElementById(daletButtonId);
+
+    daletButton.addEventListener("click",()=>{
+      const lines = textArea.value.split(/\r\n|\r|\n/);
+
+      // 最後の空行を飛ばして、最後の内容がある行を取得
+      let lastLineIndex = lines.length - 1;
+
+      while(lastLineIndex >= 0 && lines[lastLineIndex].trim() === ""){
+        lastLineIndex--;
+      }
+
+      if(lastLineIndex < 0){
+        showAssistantStatus("( *＞＜) <刻々帝不発");
+        return;
+      }
+
+      // このチュートリアルに登録されているタグを検索
+      const allTags = [...new Set(rows.flatMap(category => category.tags))];
+      const lastLine = lines[lastLineIndex];
+      const foundTags = allTags.filter(tag => lastLine.includes(tag));
+
+      if(foundTags.length === 0){
+        showAssistantStatus("( *＞＜) <刻々帝不発");
+        return;
+      }
+
+      // 既存のチェックをリセットして検出したタグを登録
+      checkedTags.clear();
+      foundTags.forEach(tag => checkedTags.add(tag));
+
+      // 赤タグがあればエキスパートモードを自動ON
+      if(foundTags.some(tag => RED_TAGS.has(tag)) && expertMode){
+        expertMode.checked = true;
+      }
+
+      // 最終行から検出したタグだけを削除
+      foundTags.forEach(tag => {
+        lines[lastLineIndex] = lines[lastLineIndex].split(tag).join("");
+      });
+
+      // 最終行が空なら行ごと削除
+      if(lines[lastLineIndex].trim() === ""){
+        lines.splice(lastLineIndex, 1);
+      }
+
+      textArea.value = lines.join("\n").replace(/\n+$/, "");
+
+      renderTags();
+
+      // プログラムによる本文変更ではinputイベントが発生しないため明示的に開始
+      if(resetOnAbilityButtons){
+        startResetTimer();
+      }
+      if(statusTimer !== null){
+        clearTimeout(statusTimer);
+      }
+
+      status.textContent = "( ୨୧0◡◷) <刻々帝！ Ⅳダレット！";
+
+      statusTimer = setTimeout(()=>{
+        statusTimer = null;
+
+        if(resetTimer !== null && resetDeadline !== null){
+          const secondsLeft = Math.max(
+            1,
+            Math.ceil((resetDeadline - Date.now()) / 1000)
+          );
+
+          status.textContent =
+            `( *ーωー) <あと${secondsLeft}秒で元に戻すよ～`;
+        }else{
+          status.textContent = getIdleAssistantStatus();
+        }
+      }, 2000);
+    });
+  }
+
+  /* ===== 生成 ===== */
+  generateButton.addEventListener("click",()=>{
+    renderResult();
+
+    if(resetOnGenerate){
+      startResetTimer();
+    }
+  });
+
+  /* ===== コピー ===== */
+  copyButton.addEventListener("click", async ()=>{
+    const inputText = textArea.value.trim();
+    const spans = result.querySelectorAll("span");
+
+    let text = "";
+
+    spans.forEach(span=>{
+      text += span.textContent;
+    });
+
+    if(!text){
+      if(!inputText && checkedTags.size === 0){
+        showAssistantStatus(
+          "( *＞＜) <能力を入力するかタグを選んでね"
+        );
+      }else{
+        showAssistantStatus(
+          "( *＞＜) <生成ボタンを押してね"
+        );
+      }
+
+      return;
+    }
+
+    try{
+      await navigator.clipboard.writeText(text);
+
+      if(result.querySelector(".mainTextSpan")){
+        if(checkedTags.size === 0){
+          showAssistantStatus(
+            "( *ーᨈー) <タグ１個もついてないけど...まぁ...."
+          );
+        }else{
+          showAssistantStatus(
+            "( *ơᗊơ) <コピーしたよ"
+          );
+        }
+      }else{
+        showAssistantStatus(
+          "( *ơ ơ)？ <タグしかないけどいいの...？"
+        );
+      }
+
+    }catch(error){
+      showAssistantStatus(
+        "( *；ᗊ；) <コピーできなかった"
+      );
+
+      console.error(error);
+    }
+  });
+
+  /* ===== 初期表示 ===== */
+  renderTags();
+
+  if(showInitialResult){
+    renderResult();
+  }
+
+  status.textContent = getIdleAssistantStatus();
+}
+
+/* ===== チュートリアル1 ===== */
+createTutorial({
+  textAreaId: "practiceText",
+  tagAreaId: "tagArea",
+  resultId: "result",
+  statusId: "assistantStatus",
+  generateButtonId: "generateButton",
+  copyButtonId: "copyButton",
+  rows: TAG_ROWS
+});
+
+
+/* ===== チュートリアル2 ===== */
+createTutorial({
+  textAreaId: "practiceText2",
+  tagAreaId: "tagArea2",
+  resultId: "result2",
+  statusId: "assistantStatus2",
+  generateButtonId: "generateButton2",
+  copyButtonId: "copyButton2",
+  rows: TAG_ROWS2,
+  expertModeId: "expertMode"
+});
+
+/* ===== チュートリアル3 ===== */
+createTutorial({
+  textAreaId: "practiceText3",
+  tagAreaId: "tagArea3",
+  resultId: "result3",
+  statusId: "assistantStatus3",
+  generateButtonId: "generateButton3",
+  copyButtonId: "copyButton3",
+  rows: TAG_ROWS3,
+  initialTags: ["【自動発動】", "【通達系】"],
+  showInitialResult: true,
+  resetOnTagChange: true,
+  resetOnGenerate: true,
+  clearButtonId: "clearButton3"
+});
+
+/* ===== チュートリアル4 ===== */
+createTutorial({
+  textAreaId: "practiceText4",
+  tagAreaId: "tagArea4",
+  resultId: "result4",
+  statusId: "assistantStatus4",
+  generateButtonId: "generateButton4",
+  copyButtonId: "copyButton4",
+  rows: TAG_ROWS4,
+  daletButtonId: "daletButton4"
+});
+
+/* ===== チュートリアル5 ===== */
+createTutorial({
+  textAreaId: "practiceText5",
+  tagAreaId: "tagArea5",
+  resultId: "result5",
+  statusId: "assistantStatus5",
+  generateButtonId: "generateButton5",
+  copyButtonId: "copyButton5",
+  rows: TAG_ROWS5,
+  clearButtonId: "clearButton5",
+  daletButtonId: "daletButton5",
+  resetOnAbilityButtons: false
+});
+
+/* ===== チュートリアル5：封解主によるロック ===== */
+const michaelButton5 = document.getElementById("michaelButton5");
+
+const abilityButtons5 = [
+  document.getElementById("clearButton5"),
+  document.getElementById("daletButton5")
+];
+
+let autoLockTimer5 = null;
+
+function setMichaelLocked5(locked){
+  const svg = michaelButton5.querySelector("svg");
+
+  abilityButtons5.forEach(button => {
+    button.disabled = locked;
+  });
+
+  svg.id = locked ? "Segva5" : "Lataib5";
+
+  svg.innerHTML = locked
+    ? `<rect x="5" y="11" width="14" height="10" rx="3" />
+       <path d="M8 11V7a4 4 0 0 1 8 0v4" />`
+    : `<rect x="5" y="11" width="14" height="10" rx="3" />
+       <path d="M8 11V7a4 4 0 0 1 7.5-1.9" />`;
+
+  michaelButton5.title = locked
+    ? '押せば"開"'
+    : '押せば"閉"';
+}
+
+michaelButton5.addEventListener("click", () => {
+  const isLocked = michaelButton5.querySelector("svg").id === "Segva5";
+
+  if(autoLockTimer5 !== null){
+    clearTimeout(autoLockTimer5);
+    autoLockTimer5 = null;
+  }
+
+  setMichaelLocked5(!isLocked);
+
+  if(isLocked){
+    autoLockTimer5 = setTimeout(() => {
+      setMichaelLocked5(true);
+      autoLockTimer5 = null;
+    }, 10000);
+  }
+});
+
+/* 初期状態はロック */
+setMichaelLocked5(true);
+
+</script>
+
+</body>
+</html>
