@@ -7,7 +7,8 @@
 チェックボックス押すとタグが順番通りに追加されますです</br>
 まじでこれ作ってよかったなって思ってるよ！</br>
 ちなみに、READMEに使い方書いても見る人少ないと思ったから体験しながらわかる使い方ページを作ったよ！つかいかたボタンを押してね！</br>
-リンク:https://imitation-flare.github.io/Flarebility_tag_kit</br>
+タグツールリンク:https://imitation-flare.github.io/Flarebility_tag_kit</br>
+つかいかたリンク:https://imitation-flare.github.io/Flarebility_tag_kit/blackhole.html</br>
 </br>
 たぐつーるのはいけいのそーす:https://commons.nicovideo.jp/works/nc175412 </br>
 </br>
